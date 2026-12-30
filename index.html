@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="nl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barbershop Kortrijk — Walk-in / Zonder Afspraak</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Oswald:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: "#0E0E0E",
+            charcoal: "#161616",
+            cream: "#F4F1EA",
+            brass: "#C5A059",
+            brassHover: "#D8B672",
+            muted: "#9A958B",
+          },
+          fontFamily: {
+            display: ["Oswald", "sans-serif"],
+            serif: ["Playfair Display", "serif"],
+            sans: ["Inter", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0e0e0e;
+      color: #f4f1ea;
+    }
+    .gold-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #c5a059, transparent);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-brass selection:text-obsidian">
+
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-50 bg-obsidian/95 backdrop-blur border-b border-cream/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 group">
+        <span class="w-9 h-9 rounded-full border border-brass/70 flex items-center justify-center font-display text-brass text-sm tracking-widest group-hover:bg-brass group-hover:text-obsidian transition">BK</span>
+        <div class="leading-tight">
+          <div class="font-display text-lg tracking-[0.18em] uppercase text-cream">Barbershop</div>
+          <div class="text-[10px] tracking-[0.35em] uppercase text-brass">Kortrijk</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-xs tracking-[0.2em] uppercase text-cream/80">
+        <a href="#services" class="hover:text-brass transition" data-i18n="navServices">Diensten</a>
+        <a href="#about" class="hover:text-brass transition" data-i18n="navAbout">Over Ons</a>
+        <a href="#lookbook" class="hover:text-brass transition" data-i18n="navGallery">Galerij</a>
+        <a href="#walkin" class="hover:text-brass transition" data-i18n="navInfo">Walk-in Info</a>
+      </nav>
+
+      <!-- Language Switcher -->
+      <div class="flex items-center gap-2">
+        <div class="flex items-center border border-cream/15 rounded-full p-1 bg-charcoal">
+          <button type="button" onclick="setLang('nl')" id="btn-nl" class="lang-btn px-2.5 py-1 text-[11px] font-medium tracking-wider rounded-full transition">NL</button>
+          <button type="button" onclick="setLang('en')" id="btn-en" class="lang-btn px-2.5 py-1 text-[11px] font-medium tracking-wider rounded-full transition">EN</button>
+          <button type="button" onclick="setLang('fr')" id="btn-fr" class="lang-btn px-2.5 py-1 text-[11px] font-medium tracking-wider rounded-full transition">FR</button>
+        </div>
+        <a href="tel:+32483145760" class="hidden sm:inline-flex items-center gap-2 bg-brass hover:bg-brassHover text-obsidian font-display uppercase tracking-[0.15em] text-xs px-4 py-2.5 transition">
+          <span data-i18n="callShort">Bel nu</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative min-h-[88vh] flex items-center overflow-hidden">
+    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1800&q=80')] bg-cover bg-center"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-obsidian/80 via-obsidian/70 to-obsidian"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-24 w-full">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2.5 border border-brass/50 bg-obsidian/70 backdrop-blur-sm px-4 py-1.5 mb-7">
+          <span class="w-2 h-2 rounded-full bg-brass animate-pulse"></span>
+          <span class="text-xs tracking-[0.22em] uppercase text-brass font-medium" data-i18n="heroBadge">
+            Zonder afspraak – Loop gewoon binnen
+          </span>
+        </div>
+
+        <h1 class="font-display text-5xl sm:text-7xl lg:text-8xl uppercase tracking-tight leading-[0.95] text-cream mb-6">
+          Barbershop <span class="text-brass italic font-serif font-normal lowercase tracking-normal">Kortrijk</span>
+        </h1>
+
+        <p class="text-cream/80 text-base sm:text-lg max-w-xl leading-relaxed mb-10" data-i18n="heroSub">
+          Klassieke barbercultuur, strakke fades en verzorgde baarden in het hart van Kortrijk. Geen wachtlijsten of apps — loop gewoon binnen wanneer het jou past.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="https://share.google/PB0w8cfxe32ycBNJW" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2.5 bg-brass hover:bg-brassHover text-obsidian font-display uppercase tracking-[0.18em] text-sm px-7 py-4 transition">
+            <span data-i18n="ctaDirections">Routebeschrijving</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a href="tel:+32483145760"
+             class="inline-flex items-center gap-2.5 border border-cream/30 hover:border-brass hover:text-brass text-cream font-display uppercase tracking-[0.18em] text-sm px-7 py-4 transition">
+            <span data-i18n="ctaCall">Bel nu · 0483 14 57 60</span>
+          </a>
+          <a href="https://wa.me/32483145760" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-cream/70 hover:text-brass px-2 py-4 transition">
+            <span data-i18n="ctaWhatsapp">WhatsApp voor wachttijd</span> →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Info Strip -->
+  <section class="bg-charcoal border-y border-cream/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-6 grid grid-cols-1 md:grid-cols-3 gap-6 text-center md:text-left">
+      <div>
+        <div class="text-[11px] uppercase tracking-[0.25em] text-brass mb-1" data-i18n="stripHoursLabel">Openingsuren</div>
+        <div class="font-display text-lg tracking-wide text-cream" data-i18n="stripHoursVal">Di – Zo Open · Za 09:00–19:00 · Zo 10:00–18:00</div>
+      </div>
+      <div class="md:border-x md:border-cream/10 md:px-6">
+        <div class="text-[11px] uppercase tracking-[0.25em] text-brass mb-1" data-i18n="stripAddrLabel">Adres</div>
+        <a href="https://share.google/PB0w8cfxe32ycBNJW" target="_blank" rel="noopener noreferrer"
+           class="font-display text-lg tracking-wide text-cream hover:text-brass transition underline decoration-brass/40 underline-offset-4">
+          Sint-Jansstraat 31, 8500 Kortrijk ↗
+        </a>
+      </div>
+      <div>
+        <div class="text-[11px] uppercase tracking-[0.25em] text-brass mb-1" data-i18n="stripPhoneLabel">Telefoon / Vragen</div>
+        <a href="tel:+32483145760" class="font-display text-lg tracking-wide text-cream hover:text-brass transition">
+          0483 14 57 60
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Menu -->
+  <section id="services" class="max-w-7xl mx-auto px-5 sm:px-8 py-24">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <div class="text-xs uppercase tracking-[0.3em] text-brass mb-3" data-i18n="servicesEyebrow">Prijslijst</div>
+      <h2 class="font-display text-4xl sm:text-5xl uppercase tracking-wide mb-4" data-i18n="servicesTitle">Onze Diensten</h2>
+      <div class="gold-divider w-24 mx-auto mb-5"></div>
+      <p class="text-muted text-sm" data-i18n="servicesNote">Alle diensten zijn zonder afspraak. Kom langs en neem plaats.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-2 max-w-5xl mx-auto">
+      <div class="flex items-baseline justify-between py-5 border-b border-cream/10">
+        <div class="pr-4">
+          <h3 class="font-display text-xl uppercase tracking-wide text-cream" data-i18n="srv1">Heren Knippen</h3>
+          <p class="text-xs text-muted mt-1" data-i18n="srv1d">Wassen optioneel · Schaar of tondeuse</p>
+        </div>
+        <span class="font-display text-xl text-brass shrink-0">€22</span>
+      </div>
+
+      <div class="flex items-baseline justify-between py-5 border-b border-cream/10">
+        <div class="pr-4">
+          <h3 class="font-display text-xl uppercase tracking-wide text-cream" data-i18n="srv2">Skin Fade</h3>
+          <p class="text-xs text-muted mt-1" data-i18n="srv2d">Strakke overloop & afwerking met scheermes</p>
+        </div>
+        <span class="font-display text-xl text-brass shrink-0">€25</span>
+      </div>
+
+      <div class="flex items-baseline justify-between py-5 border-b border-cream/10">
+        <div class="pr-4">
+          <h3 class="font-display text-xl uppercase tracking-wide text-cream" data-i18n="srv3">Baard Trimmen</h3>
+          <p class="text-xs text-muted mt-1" data-i18n="srv3d">Strakke lijnen & verzorgende baardolie</p>
+        </div>
+        <span class="font-display text-xl text-brass shrink-0">€15</span>
+      </div>
+
+      <div class="flex items-baseline justify-between py-5 border-b border-cream/10">
+        <div class="pr-4">
+          <h3 class="font-display text-xl uppercase tracking-wide text-cream" data-i18n="srv4">Knippen + Baard Combo</h3>
+          <p class="text-xs text-muted mt-1" data-i18n="srv4d">Volledige verzorging inclusief hot towel</p>
+        </div>
+        <span class="font-display text-xl text-brass shrink-0">€35</span>
+      </div>
+
+      <div class="flex items-baseline justify-between py-5 border-b border-cream/10">
+        <div class="pr-4">
+          <h3 class="font-display text-xl uppercase tracking-wide text-cream" data-i18n="srv5">Tondeuse (1 lengte)</h3>
+          <p class="text-xs text-muted mt-1" data-i18n="srv5d">Snel en strak afgewerkt</p>
+        </div>
+        <span class="font-display text-xl text-brass shrink-0">€15</span>
+      </div>
+
+      <div class="flex items-baseline justify-between py-5 border-b border-cream/10">
+        <div class="pr-4">
+          <h3 class="font-display text-xl uppercase tracking-wide text-cream" data-i18n="srv6">Kids Knippen</h3>
+          <p class="text-xs text-muted mt-1" data-i18n="srv6d">Tot en met 12 jaar</p>
+        </div>
+        <span class="font-display text-xl text-brass shrink-0">€17</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="bg-charcoal border-y border-cream/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-24 grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+      <div class="overflow-hidden border border-cream/10">
+        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1000&q=80"
+             alt="Barbershop Kortrijk" class="w-full h-[460px] object-cover grayscale hover:grayscale-0 transition duration-700" />
+      </div>
+      <div>
+        <div class="text-xs uppercase tracking-[0.3em] text-brass mb-3" data-i18n="aboutEyebrow">Ambacht & Stijl</div>
+        <h2 class="font-display text-4xl sm:text-5xl uppercase tracking-wide mb-6" data-i18n="aboutTitle">Vakmanschap Zonder Gedoe</h2>
+        <p class="text-cream/80 leading-relaxed mb-6" data-i18n="aboutP1">
+          Bij Barbershop Kortrijk draait alles om precisie, ontspannen sfeer en tijdloze stijl. Of je nu komt voor een klassieke coupe, een strakke skin fade of een verzorgde baard: je stapt verzorgd en vol zelfvertrouwen weer naar buiten.
+        </p>
+        <p class="text-muted leading-relaxed mb-8" data-i18n="aboutP2">
+          Wij werken bewust zonder afspraak (walk-in). Zo kun je binnenlopen wanneer het jou uitkomt — van dinsdag tot en met zondag.
+        </p>
+        <a href="https://share.google/PB0w8cfxe32ycBNJW" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 text-brass font-display uppercase tracking-[0.2em] text-sm hover:underline underline-offset-8">
+          <span data-i18n="aboutLink">Bekijk ons op Google Maps</span> ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lookbook Gallery -->
+  <section id="lookbook" class="max-w-7xl mx-auto px-5 sm:px-8 py-24">
+    <div class="text-center mb-14">
+      <div class="text-xs uppercase tracking-[0.3em] text-brass mb-3" data-i18n="galEyebrow">Lookbook</div>
+      <h2 class="font-display text-4xl sm:text-5xl uppercase tracking-wide" data-i18n="galTitle">Galerij</h2>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+      <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=700&q=80" alt="Haircut 1" class="w-full h-72 object-cover grayscale hover:grayscale-0 transition duration-500 border border-cream/10" />
+      <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=700&q=80" alt="Haircut 2" class="w-full h-72 object-cover grayscale hover:grayscale-0 transition duration-500 border border-cream/10" />
+      <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=700&q=80" alt="Beard trim" class="w-full h-72 object-cover grayscale hover:grayscale-0 transition duration-500 border border-cream/10" />
+      <img src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=700&q=80" alt="Barbershop interior" class="w-full h-72 object-cover grayscale hover:grayscale-0 transition duration-500 border border-cream/10" />
+    </div>
+  </section>
+
+  <!-- Walk-in Info & Hours -->
+  <section id="walkin" class="bg-charcoal border-t border-cream/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 items-start">
+        <div>
+          <div class="text-xs uppercase tracking-[0.3em] text-brass mb-3" data-i18n="infoEyebrow">Walk-in Info</div>
+          <h2 class="font-display text-4xl sm:text-5xl uppercase tracking-wide mb-6" data-i18n="infoTitle">Geen Afspraak Nodig</h2>
+          <p class="text-cream/80 leading-relaxed mb-8" data-i18n="infoDesc">
+            Wij werken 100% op basis van walk-in. Loop gewoon binnen in de Sint-Jansstraat 31 in Kortrijk. Wil je eerst even weten hoe druk het is? Bel of stuur een kort berichtje via WhatsApp.
+          </p>
+
+          <div class="flex flex-wrap gap-4 mb-10">
+            <a href="https://share.google/PB0w8cfxe32ycBNJW" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 bg-brass hover:bg-brassHover text-obsidian font-display uppercase tracking-[0.18em] text-sm px-6 py-3.5 transition">
+              <span data-i18n="ctaDirections">Routebeschrijving</span> ↗
+            </a>
+            <a href="tel:+32483145760"
+               class="inline-flex items-center gap-2 border border-cream/30 hover:border-brass hover:text-brass text-cream font-display uppercase tracking-[0.18em] text-sm px-6 py-3.5 transition">
+              <span data-i18n="callShort">Bel nu</span> · 0483 14 57 60
+            </a>
+          </div>
+
+          <div class="text-sm text-muted">
+            <span class="uppercase tracking-[0.2em] text-brass text-xs block mb-1" data-i18n="stripAddrLabel">Adres</span>
+            <a href="https://share.google/PB0w8cfxe32ycBNJW" target="_blank" rel="noopener noreferrer"
+               class="text-cream text-lg font-display tracking-wide hover:text-brass underline decoration-brass/40 underline-offset-4 transition">
+              Sint-Jansstraat 31, 8500 Kortrijk ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-obsidian border border-cream/10 p-8 sm:p-10">
+          <h3 class="font-display text-2xl uppercase tracking-wider text-brass mb-6" data-i18n="hoursHeading">Openingsuren</h3>
+          <div class="space-y-4 text-sm sm:text-base">
+            <div class="flex justify-between py-3 border-b border-cream/10">
+              <span class="text-muted" data-i18n="monLabel">Maandag</span>
+              <span class="text-cream/60 font-medium" data-i18n="monVal">Gesloten</span>
+            </div>
+            <div class="flex justify-between py-3 border-b border-cream/10">
+              <span class="text-cream" data-i18n="tueSatLabel">Dinsdag – Zaterdag</span>
+              <span class="text-brass font-display tracking-wider">09:00 – 19:00</span>
+            </div>
+            <div class="flex justify-between py-3 border-b border-cream/10">
+              <span class="text-cream" data-i18n="sunLabel">Zondag</span>
+              <span class="text-brass font-display tracking-wider">10:00 – 18:00</span>
+            </div>
+          </div>
+          <p class="text-xs text-muted mt-6" data-i18n="hoursFooterNote">
+            Zonder afspraak · Walk-in welkom van dinsdag t/m zondag.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-obsidian border-t border-cream/10 py-10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+      <div>© <span id="year"></span> Barbershop Kortrijk</div>
+      <a href="https://share.google/PB0w8cfxe32ycBNJW" target="_blank" rel="noopener noreferrer"
+         class="hover:text-brass transition">
+        Sint-Jansstraat 31, 8500 Kortrijk ↗
+      </a>
+      <a href="tel:+32483145760" class="hover:text-brass transition">0483 14 57 60</a>
+    </div>
+  </footer>
+
+  <script>
+    const translations = {
+      nl: {
+        navServices: "Diensten",
+        navAbout: "Over Ons",
+        navGallery: "Galerij",
+        navInfo: "Walk-in Info",
+        callShort: "Bel nu",
+        heroBadge: "Zonder afspraak – Loop gewoon binnen",
+        heroSub: "Klassieke barbercultuur, strakke fades en verzorgde baarden in het hart van Kortrijk. Geen wachtlijsten of apps — loop gewoon binnen wanneer het jou past.",
+        ctaDirections: "Routebeschrijving",
+        ctaCall: "Bel nu · 0483 14 57 60",
+        ctaWhatsapp: "WhatsApp voor wachttijd",
+        stripHoursLabel: "Openingsuren",
+        stripHoursVal: "Di – Zo Open · Di–Za 09:00–19:00 · Zo 10:00–18:00",
+        stripAddrLabel: "Adres",
+        stripPhoneLabel: "Telefoon / Vragen",
+        servicesEyebrow: "Prijslijst",
+        servicesTitle: "Onze Diensten",
+        servicesNote: "Alle diensten zijn zonder afspraak. Kom langs en neem plaats.",
+        srv1: "Heren Knippen", srv1d: "Wassen optioneel · Schaar of tondeuse",
+        srv2: "Skin Fade", srv2d: "Strakke overloop & afwerking met scheermes",
+        srv3: "Baard Trimmen", srv3d: "Strakke lijnen & verzorgende baardolie",
+        srv4: "Knippen + Baard Combo", srv4d: "Volledige verzorging inclusief hot towel",
+        srv5: "Tondeuse (1 lengte)", srv5d: "Snel en strak afgewerkt",
+        srv6: "Kids Knippen", srv6d: "Tot en met 12 jaar",
+        aboutEyebrow: "Ambacht & Stijl",
+        aboutTitle: "Vakmanschap Zonder Gedoe",
+        aboutP1: "Bij Barbershop Kortrijk draait alles om precisie, ontspannen sfeer en tijdloze stijl. Of je nu komt voor een klassieke coupe, een strakke skin fade of een verzorgde baard: je stapt verzorgd en vol zelfvertrouwen weer naar buiten.",
+        aboutP2: "Wij werken bewust zonder afspraak (walk-in). Zo kun je binnenlopen wanneer het jou uitkomt — van dinsdag tot en met zondag.",
+        aboutLink: "Bekijk ons op Google Maps",
+        galEyebrow: "Lookbook",
+        galTitle: "Galerij",
+        infoEyebrow: "Walk-in Info",
+        infoTitle: "Geen Afspraak Nodig",
+        infoDesc: "Wij werken 100% op basis van walk-in. Loop gewoon binnen in de Sint-Jansstraat 31 in Kortrijk. Wil je eerst even weten hoe druk het is? Bel of stuur een kort berichtje via WhatsApp.",
+        hoursHeading: "Openingsuren",
+        monLabel: "Maandag", monVal: "Gesloten",
+        tueSatLabel: "Dinsdag – Zaterdag",
+        sunLabel: "Zondag",
+        hoursFooterNote: "Zonder afspraak · Walk-in welkom van dinsdag t/m zondag."
+      },
+      en: {
+        navServices: "Services",
+        navAbout: "About",
+        navGallery: "Gallery",
+        navInfo: "Walk-in Info",
+        callShort: "Call now",
+        heroBadge: "No appointment needed – Just walk in",
+        heroSub: "Classic barber culture, sharp fades, and well-groomed beards in the heart of Kortrijk. No waiting lists or apps — just walk in whenever it suits you.",
+        ctaDirections: "Directions",
+        ctaCall: "Call now · 0483 14 57 60",
+        ctaWhatsapp: "WhatsApp for waiting time",
+        stripHoursLabel: "Opening Hours",
+        stripHoursVal: "Tue – Sun Open · Tue–Sat 09:00–19:00 · Sun 10:00–18:00",
+        stripAddrLabel: "Address",
+        stripPhoneLabel: "Phone / Questions",
+        servicesEyebrow: "Price List",
+        servicesTitle: "Our Services",
+        servicesNote: "All services are walk-in only. Drop by and take a seat.",
+        srv1: "Men's Haircut", srv1d: "Wash optional · Scissors or clippers",
+        srv2: "Skin Fade", srv2d: "Clean fade & razor finish",
+        srv3: "Beard Trim", srv3d: "Sharp lines & nourishing beard oil",
+        srv4: "Haircut + Beard Combo", srv4d: "Full grooming including hot towel",
+        srv5: "Buzz Cut (1 length)", srv5d: "Fast and clean finish",
+        srv6: "Kids Haircut", srv6d: "Up to 12 years old",
+        aboutEyebrow: "Craft & Style",
+        aboutTitle: "Craftsmanship Without Hassle",
+        aboutP1: "At Barbershop Kortrijk, everything is about precision, a relaxed atmosphere, and timeless style. Whether you come for a classic cut, a sharp skin fade, or a groomed beard, you walk out looking sharp.",
+        aboutP2: "We operate strictly walk-in with no appointment required. Stop by whenever it fits your schedule — Tuesday through Sunday.",
+        aboutLink: "View us on Google Maps",
+        galEyebrow: "Lookbook",
+        galTitle: "Gallery",
+        infoEyebrow: "Walk-in Info",
+        infoTitle: "No Appointment Needed",
+        infoDesc: "We are 100% walk-in. Just step inside at Sint-Jansstraat 31 in Kortrijk. Want to check how busy it is first? Give us a call or send a quick WhatsApp message.",
+        hoursHeading: "Opening Hours",
+        monLabel: "Monday", monVal: "Closed",
+        tueSatLabel: "Tuesday – Saturday",
+        sunLabel: "Sunday",
+        hoursFooterNote: "No appointment needed · Walk-ins welcome Tuesday to Sunday."
+      },
+      fr: {
+        navServices: "Services",
+        navAbout: "À propos",
+        navGallery: "Galerie",
+        navInfo: "Infos Sans RDV",
+        callShort: "Appeler",
+        heroBadge: "Sans rendez-vous – Entrez directement",
+        heroSub: "Culture barbier classique, dégradés nets et barbes soignées au cœur de Courtrai. Pas de listes d'attente ni d'applications — passez quand cela vous arrange.",
+        ctaDirections: "Itinéraire",
+        ctaCall: "Appeler · 0483 14 57 60",
+        ctaWhatsapp: "WhatsApp pour l'attente",
+        stripHoursLabel: "Horaires d'ouverture",
+        stripHoursVal: "Mar – Dim Ouvert · Mar–Sam 09:00–19:00 · Dim 10:00–18:00",
+        stripAddrLabel: "Adresse",
+        stripPhoneLabel: "Téléphone / Questions",
+        servicesEyebrow: "Tarifs",
+        servicesTitle: "Nos Services",
+        servicesNote: "Tous nos services sont sans rendez-vous. Passez et installez-vous.",
+        srv1: "Coupe Homme", srv1d: "Shampoing en option · Ciseaux ou tondeuse",
+        srv2: "Skin Fade", srv2d: "Dégradé net & finition au rasoir",
+        srv3: "Taille de Barbe", srv3d: "Contours nets & huile à barbe nourrissante",
+        srv4: "Coupe + Barbe", srv4d: "Soin complet avec serviette chaude",
+        srv5: "Tondeuse (1 longueur)", srv5d: "Rapide et soigné",
+        srv6: "Coupe Enfant", srv6d: "Jusqu'à 12 ans",
+        aboutEyebrow: "Savoir-faire & Style",
+        aboutTitle: "L'Art du Barbier Sans Contrainte",
+        aboutP1: "Chez Barbershop Kortrijk, tout repose sur la précision, une ambiance détendue et un style intemporel. Coupe classique, dégradé net ou barbe entretenue, vous repartez impeccable.",
+        aboutP2: "Nous travaillons uniquement sans rendez-vous. Passez quand vous le souhaitez — du mardi au dimanche.",
+        aboutLink: "Nous voir sur Google Maps",
+        galEyebrow: "Lookbook",
+        galTitle: "Galerie",
+        infoEyebrow: "Infos Sans RDV",
+        infoTitle: "Sans Rendez-vous",
+        infoDesc: "Nous fonctionnons à 100 % sans rendez-vous. Entrez directement au Sint-Jansstraat 31 à Courtrai. Vous voulez connaître le temps d'attente ? Appelez-nous ou envoyez un message WhatsApp.",
+        hoursHeading: "Horaires d'ouverture",
+        monLabel: "Lundi", monVal: "Fermé",
+        tueSatLabel: "Mardi – Samedi",
+        sunLabel: "Dimanche",
+        hoursFooterNote: "Sans rendez-vous · Bienvenue du mardi au dimanche."
+      }
+    };
+
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.remove("bg-brass", "text-obsidian");
+        btn.classList.add("text-cream/70");
+      });
+      const activeBtn = document.getElementById("btn-" + lang);
+      if (activeBtn) {
+        activeBtn.classList.add("bg-brass", "text-obsidian");
+        activeBtn.classList.remove("text-cream/70");
+      }
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    setLang("nl");
+  </script>
+</body>
+</html>
